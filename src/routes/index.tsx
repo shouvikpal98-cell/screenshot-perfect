@@ -1,23 +1,53 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Hero } from "@/components/home/hero";
+import {
+  AboutSection,
+  CategoriesSection,
+  CollectionSection,
+  FaqSection,
+  FeaturedSection,
+  ProcessingSection,
+  PromiseSection,
+  ValuesStrip,
+  WhatsAppCta,
+} from "@/components/home/sections";
+import { StorySection } from "@/components/home/story";
+import { defaultSettings } from "@/config/brand";
+import { pageHead } from "@/lib/seo";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: ({ matches }) =>
+    pageHead({
+      matches,
+      title: "Farm-to-Kitchen Grains, Pulses, Cold-Pressed Oils & Jaggery",
+      description: defaultSettings.description,
+      path: "/",
+      jsonLd: ({ brandName, siteUrl }) => ({
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: brandName,
+        description: defaultSettings.description,
+        ...(siteUrl ? { url: siteUrl } : {}),
+      }),
+    }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero />
+      <ValuesStrip />
+      <CategoriesSection />
+      <FeaturedSection />
+      <StorySection />
+      <ProcessingSection />
+      <AboutSection />
+      <PromiseSection />
+      <CollectionSection />
+      <FaqSection />
+      <WhatsAppCta />
+    </>
   );
 }
